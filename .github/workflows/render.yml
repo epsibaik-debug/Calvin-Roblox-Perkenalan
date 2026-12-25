@@ -10,7 +10,7 @@ jobs:
           node-version: '20'
       - name: Render
         run: |
-          unzip -o *.zip -d project
+          unzip -o Calvin-Roblox-Intro-60s-v4.zip -d project
           cd "project/Calvin Roblox"
           npm init -y
           npm install remotion @remotion/cli react react-dom
