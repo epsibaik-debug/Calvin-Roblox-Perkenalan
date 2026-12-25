@@ -1,0 +1,14 @@
+name: Render video
+on: workflow_dispatch
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lihat isi ZIP
+        run: |
+          unzip -l *.zip
+          unzip -o *.zip -d project
+          find project -maxdepth 3 -type f | head -100
+          cat project/README.md 2>/dev/null || cat project/*/README.md 2>/dev/null || true
+          cat project/package.json 2>/dev/null || cat project/*/package.json 2>/dev/null || true
