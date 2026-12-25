@@ -5,9 +5,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Baca render bawaan
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Render
         run: |
           unzip -o *.zip -d project
-          cat "project/Calvin Roblox/.github/workflows/render.yml"
-          echo "=====INDEX====="
-          cat "project/Calvin Roblox/src/index.tsx"
+          cd "project/Calvin Roblox"
+          npm init -y
+          npm install remotion @remotion/cli react react-dom
+          npx remotion render src/index.tsx CalvinIntro out/calvin-intro.mp4 --codec=h264
+      - uses: actions/upload-artifact@v4
+        with:
+          name: calvin-intro-video
+          path: project/Calvin Roblox/out/calvin-intro.mp4
