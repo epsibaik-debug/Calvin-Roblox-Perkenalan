@@ -5,10 +5,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Lihat isi ZIP
+      - name: Baca render bawaan
         run: |
-          unzip -l *.zip
           unzip -o *.zip -d project
-          find project -maxdepth 3 -type f | head -100
-          cat project/README.md 2>/dev/null || cat project/*/README.md 2>/dev/null || true
-          cat project/package.json 2>/dev/null || cat project/*/package.json 2>/dev/null || true
+          cat "project/Calvin Roblox/.github/workflows/render.yml"
+          echo "=====INDEX====="
+          cat "project/Calvin Roblox/src/index.tsx"
